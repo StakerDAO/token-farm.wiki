@@ -24,7 +24,7 @@ This entrypoint calculates the earned reward tokens for the user invoking it and
 
 - `unit`
 
-#### `withdraw(nat)`
+#### `%withdraw(nat)`
 
 This entrypoint unstakes the number of LP tokens the delegator specifies and pays out earned reward tokens.
 ##### Parameters
@@ -32,7 +32,7 @@ This entrypoint unstakes the number of LP tokens the delegator specifies and pay
 - `nat`
     Number of staked LP tokens the user wants to withdraw.
 
-#### `setAdmin(address)`
+#### `%setAdmin(address)`
 
 This entrypoint is authenticated implicitly with `Tezos.sender` who has to match with the admin property in storage. The call sets the specified address as new admin.
 
@@ -41,10 +41,13 @@ This entrypoint is authenticated implicitly with `Tezos.sender` who has to match
 - `address` 
     The address of the new admin.
 
-#### `updatePlan(pair (nat %rewardPerBlock nat %totalBlocks))`
+#### `%updatePlan(pair (nat %rewardPerBlock nat %totalBlocks))`
 This entrypoint is authenticated implicitly with `Tezos.sender` who has to match with the admin property in storage. This call can be used to extend or shorten the reward payout scheme of the farm. It can be also used to "rehydrate" a "dry" farm.
 
 - `nat %rewardPerBlock` 
     Number of reward tokens per block.
 - `nat %totalBlock`
     Number of total blocks in the payout scheme.
+
+#### `%escape(unit)
+Emergency withdraw function called escape is an extra layer of protection for users. Do not call this except the farm encounters a critical bug. Rewards are not being calculated for the user, but LP tokens are transferred back.
